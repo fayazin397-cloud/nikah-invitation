@@ -437,3 +437,32 @@ footer {
   margin-bottom: 20px;
 }
 
+/* Language selector */
+
+.language-switcher {
+  position: sticky;
+  top: 65px;
+  z-index: 90;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px 5px;
+  background: #032820;
+  border-bottom: 1px solid var(--gold);
+}
+
+.language-switcher button {
+  background: transparent;
+  color: var(--gold);
+  border: 1px solid var(--gold);
+  padding: 8px 14px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.language-switcher button:hover {
+  background: var(--gold);
+  color: #032820;
+}
+
