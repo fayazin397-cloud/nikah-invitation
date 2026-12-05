@@ -198,3 +198,34 @@ footer {
   transform: translateY(0);
 }
 
+/* Family and event cards */
+
+.family-card,
+.event-card {
+  width: 100%;
+  max-width: 700px;
+  padding: 30px 22px;
+  margin: 20px auto;
+  border: 1px solid rgba(214,179,107,.65);
+  border-radius: 8px;
+  background: rgba(0,0,0,.13);
+  box-shadow: 0 10px 30px rgba(0,0,0,.15);
+}
+
+.family-card h3,
+.event-card h3 {
+  color: var(--gold);
+  margin: 12px 0;
+}
+
+.event-card span {
+  color: var(--gold);
+  letter-spacing: 2px;
+  font-size: 13px;
+}
+
+.family-card p,
+.event-card p {
+  line-height: 2;
+}
+
