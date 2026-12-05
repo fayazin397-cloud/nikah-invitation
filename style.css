@@ -1528,3 +1528,8 @@ footer {
     box-sizing: border-box !important;
   }
 }
+/* LAST PAGE — EMERALD GREEN BACKGROUND */
+#closing {
+  background: radial-gradient(circle at center, #155343, #032820) !important;
+  color: #f8f1df !important;
+}
