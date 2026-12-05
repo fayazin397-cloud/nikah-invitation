@@ -1638,3 +1638,55 @@ footer {
     transform: translateY(110vh) rotate(720deg);
   }
 }
+
+/* =====================================
+   WHITE FLOWER PETALS — ALL SECTIONS
+===================================== */
+
+#petal-container {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 99999;
+}
+
+#petal-container .flower-petal {
+  position: absolute;
+  top: -28px;
+  left: 0;
+  display: block;
+  width: 13px;
+  height: 19px;
+  background: rgba(255, 255, 255, 0.96);
+  border-radius: 85% 0 85% 0;
+  box-shadow: 0 0 5px rgba(255, 255, 255, 0.65);
+  pointer-events: none;
+
+  animation-name: flowerPetalFall;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+
+  will-change: transform;
+}
+
+@keyframes flowerPetalFall {
+  0% {
+    transform: translate3d(0, -30px, 0) rotate(0deg);
+  }
+
+  50% {
+    transform: translate3d(35px, 50vh, 0) rotate(360deg);
+  }
+
+  100% {
+    transform: translate3d(-25px, 110vh, 0) rotate(720deg);
+  }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  #petal-container {
+    display: none;
+  }
+}
