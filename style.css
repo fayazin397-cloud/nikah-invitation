@@ -1595,3 +1595,24 @@ footer {
   background: rgba(214,179,107,0.2);
   border: 2px solid #e8c77e;
 }
+.petal {
+  position: fixed;
+  top: -30px;
+  background: #fff;
+  width: 12px;
+  height: 18px;
+  border-radius: 100% 0 100% 0;
+  opacity: 0.85;
+  pointer-events: none;
+  z-index: 9999;
+  animation: fall linear forwards;
+}
+
+@keyframes fall {
+  0% {
+    transform: translateY(-30px) rotate(0deg);
+  }
+  100% {
+    transform: translateY(110vh) rotate(720deg);
+  }
+}
