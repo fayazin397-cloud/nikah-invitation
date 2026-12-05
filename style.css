@@ -1394,9 +1394,11 @@ footer {
   }
 }
 
-/* SINGLE GOLDEN BORDER — NIKAH COUNTDOWN */
+
+/* SINGLE GOLDEN BORDER — FAMILIES SECTION */
 @media screen and (max-width: 600px) {
-  #date.countdown-section {
+  #families {
+    position: relative;
     border: 1.5px solid #d6ad55 !important;
     outline: none !important;
     box-shadow: none !important;
@@ -1404,9 +1406,45 @@ footer {
     box-sizing: border-box;
   }
 
-  #date.countdown-section::before,
-  #date.countdown-section::after {
+  #families::before,
+  #families::after {
     content: none !important;
     display: none !important;
+  }
+}
+
+/* EMERALD & GOLD — FAMILIES SECTION */
+@media screen and (max-width: 600px) {
+
+  #families {
+    background: #063b2e !important;
+    color: #f8edcf !important;
+    padding: 65px 18px !important;
+    border: 1.5px solid #d6ad55 !important;
+    outline: none !important;
+    box-shadow: none !important;
+  }
+
+  #families h2 {
+    color: #e2bd70 !important;
+  }
+
+  #families .family-card {
+    background: #084333 !important;
+    border: 1.5px solid #d6ad55 !important;
+    border-radius: 12px !important;
+    box-shadow: none !important;
+    color: #f8edcf !important;
+    padding: 28px 18px !important;
+  }
+
+  #families .family-card h3,
+  #families .family-card h4 {
+    color: #e8c77e !important;
+  }
+
+  #families .family-card p {
+    color: #fff1d6 !important;
+    line-height: 1.8;
   }
 }
