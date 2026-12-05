@@ -1084,3 +1084,53 @@ footer {
     0 0 18px rgba(232, 194, 112, .2);
   padding: 5px 12px;
 }
+
+/* ELEGANT NIKAH HERO TYPOGRAPHY */
+
+/* Move Arabic Bismillah slightly down */
+.hero .bismillah {
+  position: relative;
+  top: 22px;
+  text-align: center;
+  font-family: 'Amiri', serif;
+  line-height: 1.9;
+}
+
+/* Calligraphic wedding names */
+.hero h1 {
+  font-family: 'Great Vibes', cursive !important;
+  font-size: clamp(48px, 7vw, 76px);
+  font-weight: 400;
+  line-height: 1.35;
+  color: #ffe6ad;
+  text-align: center;
+  margin: 20px auto;
+  text-shadow: 0 3px 15px rgba(0,0,0,.35);
+}
+
+/* Centre the romantic tagline */
+.hero .tagline {
+  display: block;
+  width: 100%;
+  text-align: center !important;
+  margin: 22px auto;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(19px, 3vw, 25px);
+  color: #fff0cf;
+  font-style: italic;
+}
+
+/* Mobile adjustments */
+@media (max-width: 600px) {
+  .hero h1 {
+    font-size: 49px;
+  }
+
+  .hero .bismillah {
+    top: 16px;
+  }
+
+  .hero .tagline {
+    font-size: 19px;
+  }
+}
