@@ -418,3 +418,22 @@ footer {
   font-size: 25px;
 }
 
+/* Original Invitation */
+
+.original-card {
+  width: 100%;
+  max-width: 650px;
+  margin: 25px auto;
+  padding: 20px;
+  border: 1px solid var(--gold);
+  border-radius: 12px;
+}
+
+.invitation-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+  margin-bottom: 20px;
+}
+
