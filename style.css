@@ -1042,3 +1042,22 @@ footer {
     line-height: 1.2;
   }
 }
+
+/* FINAL HERO POSITION ADJUSTMENTS */
+
+/* Hide the old crescent emoji */
+.hero .moon {
+  display: none !important;
+}
+
+/* Move Arabic Bismillah slightly downward */
+.hero .bismillah {
+  position: relative;
+  top: 18px;
+}
+
+/* Keep text above the background */
+.hero .hero-content {
+  position: relative;
+  z-index: 5;
+}
