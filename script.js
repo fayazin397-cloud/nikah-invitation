@@ -117,3 +117,65 @@ function shareInvitation() {
 
   window.open(whatsappURL, "_blank");
 }
+
+// Language selector
+
+const translations = {
+  en: {
+    invitation: "You Are Invited",
+    families: "Two Families, One Celebration",
+    events: "Our Wedding Celebrations",
+    nikah: "Nikah Ceremony",
+    walima: "Walima / Reception",
+    venue: "Find Our Venues",
+    dua: "Our Dua",
+    closing: "Thank You"
+  },
+
+  kn: {
+    invitation: "ನಿಮಗೆ ಆತ್ಮೀಯ ಆಹ್ವಾನ",
+    families: "ಎರಡು ಕುಟುಂಬಗಳು, ಒಂದು ಸಂಭ್ರಮ",
+    events: "ನಮ್ಮ ವಿವಾಹ ಸಂಭ್ರಮ",
+    nikah: "ನಿಕಾಹ್ ಸಮಾರಂಭ",
+    walima: "ವಲೀಮಾ / ಆರತಕ್ಷತೆ",
+    venue: "ವಿವಾಹ ಸ್ಥಳಗಳು",
+    dua: "ನಮ್ಮ ಪ್ರಾರ್ಥನೆ",
+    closing: "ಧನ್ಯವಾದಗಳು"
+  },
+
+  ur: {
+    invitation: "آپ کو دعوت دی جاتی ہے",
+    families: "دو خاندان، ایک خوشی",
+    events: "ہماری شادی کی تقریبات",
+    nikah: "نکاح کی تقریب",
+    walima: "ولیمہ",
+    venue: "تقریبات کے مقامات",
+    dua: "ہماری دعا",
+    closing: "شکریہ"
+  }
+};
+
+function changeLanguage(language) {
+  const t = translations[language];
+
+  const elements = {
+    invitation: "#invitation h2",
+    families: "#families h2",
+    events: "#events h2",
+    nikah: "#events .event-card:nth-of-type(2) h3",
+    walima: "#events .event-card:nth-of-type(3) h3",
+    venue: "#location h2",
+    dua: "#blessings h2",
+    closing: "#closing h3"
+  };
+
+  Object.keys(elements).forEach(key => {
+    const element = document.querySelector(elements[key]);
+    if (element) element.textContent = t[key];
+  });
+
+  document.documentElement.lang = language;
+
+  document.documentElement.dir =
+    language === "ur" ? "rtl" : "ltr";
+}
