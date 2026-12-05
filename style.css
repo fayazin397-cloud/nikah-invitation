@@ -1196,3 +1196,76 @@ footer {
     margin: 22px auto;
   }
 }
+
+/* COMPACT MOBILE NIKAH WELCOME SCREEN */
+
+@media screen and (max-width: 600px) {
+
+  .hero {
+    min-height: 100svh;
+    padding: 15px 10px;
+    box-sizing: border-box;
+    background-position: center center !important;
+  }
+
+  .hero-content {
+    width: 100%;
+    padding: 0 10px;
+    margin: 0 auto;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+  }
+
+  /* Arabic text */
+  .hero .bismillah {
+    top: 12px;
+    margin: 4px auto 10px;
+    font-size: 25px;
+    line-height: 1.5;
+  }
+
+  /* Small introductory line */
+  .hero .subtitle {
+    margin: 5px auto;
+    font-size: 10px;
+    letter-spacing: 2px;
+    line-height: 1.4;
+  }
+
+  /* Couple's names */
+  .hero h1 {
+    font-family: 'Great Vibes', cursive !important;
+    font-size: clamp(36px, 10vw, 43px);
+    line-height: 1.15;
+    white-space: nowrap;
+    margin: 5px auto;
+    width: 100%;
+    text-align: center;
+  }
+
+  /* Ampersand */
+  .hero .ampersand {
+    font-size: 30px;
+    margin: 0 auto;
+    line-height: 1.1;
+  }
+
+  /* Romantic tagline */
+  .hero .tagline {
+    font-size: 17px;
+    line-height: 1.35;
+    margin: 8px auto;
+    text-align: center;
+  }
+
+  /* Wedding date */
+  .hero .hero-date {
+    font-size: 12px;
+    letter-spacing: 2px;
+    margin: 10px auto;
+  }
+}
