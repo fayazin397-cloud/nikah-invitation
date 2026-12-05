@@ -1386,12 +1386,13 @@ footer {
   }
 }
 
-/* REMOVE THE TOP GOLDEN ARC */
-@media (max-width: 600px) {
-  #invitation .invitation-card::before {
+
+/* REMOVE THE GOLDEN ARC COMPLETELY */
+.invitation-card::before {
     content: none !important;
     display: none !important;
-  }
+    border: none !important;
+    box-shadow: none !important;
 }
 
 
