@@ -156,30 +156,37 @@ const translations = {
   }
 };
 
-function changeLanguage(language) {
 
+function changeLanguage(language) {
   const t = translations[language];
 
-  const selectors = {
-    invitation: "#invitation h2",
-    families: "#families h2",
-    events: "#events h2",
-    nikah: "#events .event-card:nth-of-type(2) h3",
-    walima: "#events .event-card:nth-of-type(3) h3",
-    venue: "#location h2",
-    dua: "#blessings h2",
-    closing: "#closing h3"
+  if (!t) return;
+
+  const setText = (selector, value) => {
+    const element = document.querySelector(selector);
+    if (element) element.textContent = value;
   };
 
-  for (const key in selectors) {
-    const element = document.querySelector(selectors[key]);
+  setText("#invitation h2", t.invitation);
+  setText("#families h2", t.families);
+  setText("#events h2", t.events);
 
-    if (element) {
-      element.textContent = t[key];
-    }
+  const eventCards = document.querySelectorAll(
+    "#events .event-card"
+  );
+
+  if (eventCards[1]) {
+    eventCards[1].querySelector("h3").textContent = t.nikah;
   }
 
+  if (eventCards[2]) {
+    eventCards[2].querySelector("h3").textContent = t.walima;
+  }
+
+  setText("#location h2", t.venue);
+  setText("#blessings h2", t.dua);
+  setText("#closing h2", t.closing);
+
   document.documentElement.lang = language;
-  document.documentElement.dir =
-    language === "ur" ? "rtl" : "ltr";
+  document.documentElement.dir = "ltr";
 }
