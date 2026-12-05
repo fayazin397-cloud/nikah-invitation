@@ -230,6 +230,26 @@ footer {
   line-height: 2;
 }
 
+/* Wedding venue cards */
+
+.venue-card {
+  width: 100%;
+  max-width: 700px;
+  padding: 35px 20px;
+  margin: 22px auto;
+  border: 1px solid var(--gold);
+  border-radius: 10px;
+  background: rgba(0,0,0,.18);
+}
+
+.venue-card h3 {
+  margin: 12px 0;
+}
+
+.venue-card .gold-button {
+  margin-top: 20px;
+}
+
 /* Nikah Countdown */
 
 .countdown-section {
