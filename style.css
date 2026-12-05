@@ -1520,3 +1520,11 @@ footer {
     display: none !important;
   }
 }
+/* CONSISTENT GOLDEN BORDER FOR ALL SECTIONS */
+@media screen and (max-width: 600px) {
+  body > section,
+  main section {
+    box-shadow: inset 0 0 0 2px #d6b36b !important;
+    box-sizing: border-box !important;
+  }
+}
