@@ -1090,7 +1090,7 @@ footer {
 /* Move Arabic Bismillah slightly down */
 .hero .bismillah {
   position: relative;
-  top: 22px;
+  top: 15px;
   text-align: center;
   font-family: 'Amiri', serif;
   line-height: 1.9;
