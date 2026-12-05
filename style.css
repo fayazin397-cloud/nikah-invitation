@@ -1370,4 +1370,28 @@ footer {
   }
 }
 
+/* SINGLE GOLDEN BORDER — MOBILE */
+@media (max-width: 600px) {
+  #invitation {
+    position: relative;
+    border: 1.5px solid #d6ad55 !important;
+    outline: none !important;
+    box-shadow: inset 0 0 16px rgba(214, 173, 85, 0.10);
+    margin: 6px;
+  }
+
+  #invitation::after {
+    content: none !important;
+    display: none !important;
+  }
+}
+
+/* REMOVE THE TOP GOLDEN ARC */
+@media (max-width: 600px) {
+  #invitation .invitation-card::before {
+    content: none !important;
+    display: none !important;
+  }
+}
+
 
