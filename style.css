@@ -297,3 +297,96 @@ footer {
   }
 }
 
+/* Royal Islamic Welcome Design */
+
+.hero {
+  overflow: hidden;
+  border: 2px solid var(--gold);
+  outline: 1px solid rgba(214,179,107,.4);
+  outline-offset: -12px;
+  background:
+    radial-gradient(ellipse at 50% 40%,
+    #17634a 0%, #073b30 50%, #021d18 100%);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  animation: welcome 2s ease both;
+}
+
+.moon {
+  position: absolute;
+  top: 8%;
+  right: 12%;
+  font-size: 85px;
+  color: var(--gold);
+  animation: moonGlow 3s infinite alternate;
+}
+
+.lantern {
+  position: absolute;
+  top: 20%;
+  font-size: 42px;
+  animation: lanternSwing 4s ease-in-out infinite;
+  transform-origin: top center;
+}
+
+.lantern-left {
+  left: 8%;
+}
+
+.lantern-right {
+  right: 8%;
+  animation-delay: 1s;
+}
+
+.gold-line {
+  width: 120px;
+  height: 2px;
+  background: var(--gold);
+  margin: 20px auto;
+}
+
+.hero-date {
+  color: var(--gold);
+  letter-spacing: 4px;
+  margin-top: 25px;
+}
+
+@keyframes welcome {
+  from {
+    opacity: 0;
+    transform: translateY(35px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes moonGlow {
+  from { opacity: .65; }
+  to { opacity: 1; }
+}
+
+@keyframes lanternSwing {
+  0%, 100% { transform: rotate(-7deg); }
+  50% { transform: rotate(7deg); }
+}
+
+@media(max-width: 600px) {
+  .moon {
+    font-size: 60px;
+  }
+
+  .lantern {
+    font-size: 28px;
+    top: 13%;
+  }
+
+  .hero-date {
+    letter-spacing: 2px;
+  }
+}
+
