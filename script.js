@@ -1,6 +1,9 @@
 
 // Islamic Nikah Invitation Website
 
+const RSVP_SCRIPT_URL =
+  "https://script.google.com/macros/s/AKfycbyqIkywCq2LXHHYpqvEcWJUStVHT7Sg4T9PyLoFBT5NJrtRUZhFNG0A7wQTRSTekj_3/exec";
+
 document.addEventListener("DOMContentLoaded", () => {
 
   // Smooth scrolling
@@ -35,9 +38,7 @@ document.addEventListener("DOMContentLoaded", () => {
     threshold: 0.12
   });
 
-  sections.forEach(section => {
-    observer.observe(section);
-  });
+  sections.forEach(section => observer.observe(section));
 
   // Footer year
   const footer = document.querySelector("footer");
@@ -46,60 +47,83 @@ document.addEventListener("DOMContentLoaded", () => {
     footer.innerHTML += " © " + new Date().getFullYear();
   }
 
+  // RSVP submission to private Google Sheet
+  const rsvpForm = document.getElementById("rsvpForm");
+
+  if (rsvpForm) {
+    rsvpForm.addEventListener("submit", async function(event) {
+      event.preventDefault();
+
+      const name = document.getElementById("guestName").value.trim();
+      const guests = document.getElementById("guestCount").value;
+
+      const selectedAttendance = document.querySelector(
+        'input[name="attendance"]:checked'
+      );
+
+      if (!selectedAttendance) {
+        alert("Please select your attendance.");
+        return;
+      }
+
+      const attendance = selectedAttendance.value;
+      const submitButton = rsvpForm.querySelector(
+        'button[type="submit"]'
+      );
+
+      const originalText = submitButton.textContent;
+
+      submitButton.disabled = true;
+      submitButton.textContent = "Submitting...";
+
+      const formData = new URLSearchParams();
+
+      formData.append("guestName", name);
+      formData.append("guestCount", guests);
+      formData.append("attendance", attendance);
+
+      try {
+        await fetch(RSVP_SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          body: formData
+        });
+
+        // The no-cors response cannot confirm spreadsheet insertion.
+        // This message confirms that the browser sent the request.
+        let status = document.getElementById("rsvp-status");
+
+        if (!status) {
+          status = document.createElement("p");
+          status.id = "rsvp-status";
+          status.setAttribute("role", "status");
+          rsvpForm.appendChild(status);
+        }
+
+        status.textContent =
+          "Your response has been sent. JazakAllah Khair! 💚";
+
+        rsvpForm.reset();
+
+      } catch (error) {
+        alert(
+          "We could not send your response. Please check your internet connection and try again."
+        );
+
+        console.error("RSVP submission error:", error);
+
+      } finally {
+        submitButton.disabled = false;
+        submitButton.textContent = originalText;
+      }
+    });
+  }
+
   console.log("Nikah invitation website is ready!");
 });
 
-// Share invitation
-function shareInvitation() {
-  if (navigator.share) {
-    navigator.share({
-      title: "Our Nikah Invitation",
-      text: "You are warmly invited to celebrate our Nikah!",
-      url: window.location.href
-    });
-  } else {
-    navigator.clipboard.writeText(window.location.href)
-      .then(() => alert("Invitation link copied!"));
-  }
-}
 
-// Nikah countdown - Indian Standard Time
-
-const nikahDate = new Date(
-  "2026-12-27T12:30:00+05:30"
-).getTime();
-
-function updateNikahCountdown() {
-
-  const now = Date.now();
-  const difference = nikahDate - now;
-
-  if (difference <= 0) {
-    ["days", "hours", "minutes", "seconds"].forEach(id => {
-      document.getElementById(id).textContent = "00";
-    });
-
-    document.getElementById("countdown-message")
-      .textContent = "Alhamdulillah! The Nikah day has arrived.";
-
-    return;
-  }
-
-  const days = Math.floor(difference / (1000 * 60 * 60 * 24));
-  const hours = Math.floor((difference / (1000 * 60 * 60)) % 24);
-  const minutes = Math.floor((difference / (1000 * 60)) % 60);
-  const seconds = Math.floor((difference / 1000) % 60);
-
-  document.getElementById("days").textContent = days;
-  document.getElementById("hours").textContent = String(hours).padStart(2, "0");
-  document.getElementById("minutes").textContent = String(minutes).padStart(2, "0");
-  document.getElementById("seconds").textContent = String(seconds).padStart(2, "0");
-}
-
-updateNikahCountdown();
-setInterval(updateNikahCountdown, 1000);
-
-// WhatsApp invitation sharing
+// Share invitation on WhatsApp
 
 function shareInvitation() {
 
@@ -119,9 +143,71 @@ function shareInvitation() {
 }
 
 
+// Nikah countdown - Indian Standard Time
+
+const nikahDate = new Date(
+  "2026-12-27T12:30:00+05:30"
+).getTime();
+
+function updateNikahCountdown() {
+
+  const now = Date.now();
+  const difference = nikahDate - now;
+
+  const daysElement = document.getElementById("days");
+  const hoursElement = document.getElementById("hours");
+  const minutesElement = document.getElementById("minutes");
+  const secondsElement = document.getElementById("seconds");
+  const messageElement = document.getElementById("countdown-message");
+
+  if (!daysElement || !hoursElement ||
+      !minutesElement || !secondsElement) {
+    return;
+  }
+
+  if (difference <= 0) {
+
+    [daysElement, hoursElement, minutesElement, secondsElement]
+      .forEach(element => element.textContent = "00");
+
+    if (messageElement) {
+      messageElement.textContent =
+        "Alhamdulillah! The Nikah day has arrived.";
+    }
+
+    return;
+  }
+
+  const days = Math.floor(
+    difference / (1000 * 60 * 60 * 24)
+  );
+
+  const hours = Math.floor(
+    (difference / (1000 * 60 * 60)) % 24
+  );
+
+  const minutes = Math.floor(
+    (difference / (1000 * 60)) % 60
+  );
+
+  const seconds = Math.floor(
+    (difference / 1000) % 60
+  );
+
+  daysElement.textContent = days;
+  hoursElement.textContent = String(hours).padStart(2, "0");
+  minutesElement.textContent = String(minutes).padStart(2, "0");
+  secondsElement.textContent = String(seconds).padStart(2, "0");
+}
+
+updateNikahCountdown();
+setInterval(updateNikahCountdown, 1000);
+
+
 // English, Kannada and Urdu language selector
 
 const translations = {
+
   en: {
     invitation: "You Are Invited",
     families: "Two Families, One Celebration",
@@ -158,6 +244,7 @@ const translations = {
 
 
 function changeLanguage(language) {
+
   const t = translations[language];
 
   if (!t) return;
@@ -176,11 +263,13 @@ function changeLanguage(language) {
   );
 
   if (eventCards[1]) {
-    eventCards[1].querySelector("h3").textContent = t.nikah;
+    const heading = eventCards[1].querySelector("h3");
+    if (heading) heading.textContent = t.nikah;
   }
 
   if (eventCards[2]) {
-    eventCards[2].querySelector("h3").textContent = t.walima;
+    const heading = eventCards[2].querySelector("h3");
+    if (heading) heading.textContent = t.walima;
   }
 
   setText("#location h2", t.venue);
@@ -190,32 +279,3 @@ function changeLanguage(language) {
   document.documentElement.lang = language;
   document.documentElement.dir = "ltr";
 }
-
-// Wedding RSVP WhatsApp confirmation
-
-document.getElementById("rsvpForm")
-  ?.addEventListener("submit", function(event) {
-
-    event.preventDefault();
-
-    const name = document.getElementById("guestName").value;
-    const guests = document.getElementById("guestCount").value;
-    const attendance = document.getElementById("attendance").value;
-
-    const message =
-      "Assalamu Alaikum!\n\n" +
-      "Wedding RSVP - Anuwar Malik & Heena Kousar\n\n" +
-      "Guest Name: " + name + "\n" +
-      "Number of Guests: " + guests + "\n" +
-      "Attendance: " + attendance + "\n\n" +
-      "JazakAllah Khair!";
-
-    // Replace with the family's WhatsApp number
-    const phone = "91XXXXXXXXXX";
-
-    const url =
-      "https://wa.me/" + phone +
-      "?text=" + encodeURIComponent(message);
-
-    window.open(url, "_blank");
-  });
