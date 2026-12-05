@@ -510,3 +510,58 @@ footer {
   width: 100%;
   margin-top: 25px;
 }
+
+/* RSVP Layout Fix */
+
+#rsvp {
+  background: radial-gradient(circle, #155343, #032820) !important;
+  color: #f8edcf;
+  padding: 90px 20px;
+  text-align: center;
+}
+
+#rsvpForm {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 12px;
+  max-width: 520px;
+  width: 100%;
+  margin: 35px auto;
+  padding: 30px;
+  box-sizing: border-box;
+  background: rgba(0, 0, 0, 0.18);
+  border: 1px solid #c9a45c;
+  border-radius: 12px;
+  text-align: left;
+}
+
+#rsvpForm label {
+  display: block !important;
+  color: #e8cc91;
+  margin-top: 12px;
+}
+
+#rsvpForm input,
+#rsvpForm select {
+  display: block !important;
+  width: 100% !important;
+  box-sizing: border-box;
+  padding: 14px;
+  background: #073b30;
+  color: white;
+  border: 1px solid #c9a45c;
+  border-radius: 6px;
+  font-size: 16px;
+}
+
+#rsvpForm button {
+  width: 100%;
+  padding: 16px;
+  margin-top: 20px;
+  background: #d6b36b;
+  color: #17382d;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 16px;
+}
