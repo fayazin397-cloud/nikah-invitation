@@ -155,7 +155,67 @@ document.addEventListener("DOMContentLoaded", function () {
 </script>
 </body>
 </html>
-  
+
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+  const scriptURL = "https://script.google.com/macros/s/AKfycbyqIkywCq2LXHHYpqvEcWJUStVHT7Sg4T9PyLoFBT5NJrtRUZhFNG0A7wQTRSTekj_3/exec";
+
+  const form = document.getElementById("rsvpForm");
+
+  if (!form) {
+    console.error("RSVP form not found!");
+    return;
+  }
+
+  form.addEventListener("submit", async function (e) {
+    e.preventDefault();
+
+    const button = form.querySelector('button[type="submit"]');
+
+    const guestName = document.getElementById("guestName").value.trim();
+    const guestCount = document.getElementById("guestCount").value;
+    const attendance = form.querySelector('input[name="attendance"]:checked');
+
+    if (!attendance) {
+      alert("Please select your attendance.");
+      return;
+    }
+
+    const formData = new URLSearchParams();
+
+    formData.append("guestName", guestName);
+    formData.append("guestCount", guestCount);
+    formData.append("attendance", attendance.value);
+
+    button.disabled = true;
+    button.textContent = "Submitting...";
+
+    try {
+      await fetch(scriptURL, {
+        method: "POST",
+        body: formData,
+        mode: "no-cors"
+      });
+
+      alert("Thank you! Your RSVP has been submitted.");
+
+      form.reset();
+
+    } catch (error) {
+      console.error("RSVP Error:", error);
+      alert("Submission failed. Please try again.");
+    }
+
+    button.disabled = false;
+    button.textContent = "Confirm My Attendance";
+
+  });
+
+});
+</script>
+
 <body>
 
 <div class="language-switcher">
