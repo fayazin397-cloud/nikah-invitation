@@ -98,3 +98,22 @@ function updateNikahCountdown() {
 
 updateNikahCountdown();
 setInterval(updateNikahCountdown, 1000);
+
+// WhatsApp invitation sharing
+
+function shareInvitation() {
+
+  const message =
+    "Assalamu Alaikum!\n\n" +
+    "You are cordially invited to the Nikah of\n" +
+    "G. Anuwar Malik & B. Heena Kousar.\n\n" +
+    "Nikah: 27 December 2026, 12:30 PM\n" +
+    "Walima: 28 December 2026, 1:30 PM\n\n" +
+    "We look forward to your presence.\n\n" +
+    window.location.href;
+
+  const whatsappURL =
+    "https://wa.me/?text=" + encodeURIComponent(message);
+
+  window.open(whatsappURL, "_blank");
+}
