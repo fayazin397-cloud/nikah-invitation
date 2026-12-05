@@ -62,3 +62,39 @@ function shareInvitation() {
       .then(() => alert("Invitation link copied!"));
   }
 }
+
+// Nikah countdown - Indian Standard Time
+
+const nikahDate = new Date(
+  "2026-12-27T12:30:00+05:30"
+).getTime();
+
+function updateNikahCountdown() {
+
+  const now = Date.now();
+  const difference = nikahDate - now;
+
+  if (difference <= 0) {
+    ["days", "hours", "minutes", "seconds"].forEach(id => {
+      document.getElementById(id).textContent = "00";
+    });
+
+    document.getElementById("countdown-message")
+      .textContent = "Alhamdulillah! The Nikah day has arrived.";
+
+    return;
+  }
+
+  const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+  const hours = Math.floor((difference / (1000 * 60 * 60)) % 24);
+  const minutes = Math.floor((difference / (1000 * 60)) % 60);
+  const seconds = Math.floor((difference / 1000) % 60);
+
+  document.getElementById("days").textContent = days;
+  document.getElementById("hours").textContent = String(hours).padStart(2, "0");
+  document.getElementById("minutes").textContent = String(minutes).padStart(2, "0");
+  document.getElementById("seconds").textContent = String(seconds).padStart(2, "0");
+}
+
+updateNikahCountdown();
+setInterval(updateNikahCountdown, 1000);
