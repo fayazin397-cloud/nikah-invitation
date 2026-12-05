@@ -1393,3 +1393,20 @@ footer {
     box-shadow: none !important;
   }
 }
+
+/* SINGLE GOLDEN BORDER — NIKAH COUNTDOWN */
+@media screen and (max-width: 600px) {
+  #date.countdown-section {
+    border: 1.5px solid #d6ad55 !important;
+    outline: none !important;
+    box-shadow: none !important;
+    margin: 6px;
+    box-sizing: border-box;
+  }
+
+  #date.countdown-section::before,
+  #date.countdown-section::after {
+    content: none !important;
+    display: none !important;
+  }
+}
