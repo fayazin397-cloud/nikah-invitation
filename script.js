@@ -118,14 +118,15 @@ function shareInvitation() {
   window.open(whatsappURL, "_blank");
 }
 
-// Language selector
+
+// English, Kannada and Urdu language selector
 
 const translations = {
   en: {
     invitation: "You Are Invited",
     families: "Two Families, One Celebration",
     events: "Our Wedding Celebrations",
-    nikah: "Nikah Ceremony",
+    nikah: "The Nikah",
     walima: "Walima / Reception",
     venue: "Find Our Venues",
     dua: "Our Dua",
@@ -148,7 +149,7 @@ const translations = {
     families: "دو خاندان، ایک خوشی",
     events: "ہماری شادی کی تقریبات",
     nikah: "نکاح کی تقریب",
-    walima: "ولیمہ",
+    walima: "ولیمہ / استقبالیہ",
     venue: "تقریبات کے مقامات",
     dua: "ہماری دعا",
     closing: "شکریہ"
@@ -156,9 +157,10 @@ const translations = {
 };
 
 function changeLanguage(language) {
+
   const t = translations[language];
 
-  const elements = {
+  const selectors = {
     invitation: "#invitation h2",
     families: "#families h2",
     events: "#events h2",
@@ -169,13 +171,15 @@ function changeLanguage(language) {
     closing: "#closing h3"
   };
 
-  Object.keys(elements).forEach(key => {
-    const element = document.querySelector(elements[key]);
-    if (element) element.textContent = t[key];
-  });
+  for (const key in selectors) {
+    const element = document.querySelector(selectors[key]);
+
+    if (element) {
+      element.textContent = t[key];
+    }
+  }
 
   document.documentElement.lang = language;
-
   document.documentElement.dir =
     language === "ur" ? "rtl" : "ltr";
 }
