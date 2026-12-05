@@ -1466,3 +1466,38 @@ footer {
     line-height: 1.8;
   }
 }
+
+/* FAMILY SECTION — MATCH PAGE 2 */
+@media screen and (max-width: 600px) {
+
+  #families.families-section {
+    background: #063b2e !important;
+    color: #fff1d6 !important;
+    border: 2px solid #d6b36b !important;
+    outline: none !important;
+    box-shadow: none !important;
+    margin: 10px;
+    padding: 65px 20px !important;
+    box-sizing: border-box;
+    text-align: center;
+  }
+
+  #families.families-section h2,
+  #families.families-section h3 {
+    color: #e8c77e !important;
+  }
+
+  #families.families-section .section-label,
+  #families.families-section p {
+    color: #fff1d6 !important;
+  }
+
+  #families.families-section .family-card {
+    background: #084333 !important;
+    border: 1px solid #d6b36b !important;
+    border-radius: 10px;
+    padding: 28px 18px;
+    margin: 28px 0;
+    box-shadow: none !important;
+  }
+}
