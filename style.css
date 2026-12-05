@@ -1370,29 +1370,26 @@ footer {
   }
 }
 
-/* SINGLE GOLDEN BORDER — MOBILE */
+/* CLEAN SINGLE GOLDEN BORDER — MOBILE */
 @media (max-width: 600px) {
   #invitation {
-    position: relative;
-    border: 1.5px solid #d6ad55 !important;
+    border: none !important;
     outline: none !important;
-    box-shadow: inset 0 0 16px rgba(214, 173, 85, 0.10);
+    box-shadow: none !important;
     margin: 6px;
   }
 
-  #invitation::after {
-    content: none !important;
-    display: none !important;
+  #invitation .invitation-card {
+    border: 1.5px solid #d6ad55 !important;
+    outline: none !important;
+    box-shadow: none !important;
   }
-}
 
-
-/* REMOVE THE GOLDEN ARC COMPLETELY */
-.invitation-card::before {
+  #invitation .invitation-card::before,
+  #invitation .invitation-card::after {
     content: none !important;
     display: none !important;
     border: none !important;
     box-shadow: none !important;
+  }
 }
-
-
