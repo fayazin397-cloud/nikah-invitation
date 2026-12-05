@@ -5,6 +5,7 @@
   --green: #073b30;
   --dark: #032820;
   --gold: #d6b36b;
+
   --ivory: #f5ecd9;
   --text: #f8efd9;
 }
@@ -227,5 +228,52 @@ footer {
 .family-card p,
 .event-card p {
   line-height: 2;
+}
+
+/* Nikah Countdown */
+
+.countdown-section {
+  background:
+    radial-gradient(circle at center,
+    #155343, #032820);
+}
+
+.countdown-container {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  width: 100%;
+  max-width: 650px;
+  margin: 35px auto;
+}
+
+.countdown-box {
+  border: 1px solid var(--gold);
+  padding: 22px 8px;
+  background: rgba(0,0,0,.18);
+  border-radius: 8px;
+}
+
+.countdown-box span {
+  display: block;
+  color: var(--gold);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(28px, 6vw, 48px);
+}
+
+.countdown-box small {
+  color: var(--ivory);
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+@media(max-width: 450px) {
+  .countdown-container {
+    gap: 6px;
+  }
+
+  .countdown-box {
+    padding: 15px 3px;
+  }
 }
 
