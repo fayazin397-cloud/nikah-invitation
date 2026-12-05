@@ -1501,3 +1501,22 @@ footer {
     box-shadow: none !important;
   }
 }
+
+/* FORCE SINGLE GOLDEN BORDER — NIKAH COUNTDOWN */
+@media screen and (max-width: 600px) {
+
+  section#date.countdown-section {
+    border: 2px solid #d6b36b !important;
+    outline: none !important;
+    box-shadow: none !important;
+    margin: 6px !important;
+    background: #063b2e !important;
+    box-sizing: border-box !important;
+  }
+
+  section#date.countdown-section::before,
+  section#date.countdown-section::after {
+    content: none !important;
+    display: none !important;
+  }
+}
