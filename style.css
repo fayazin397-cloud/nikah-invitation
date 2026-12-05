@@ -1068,3 +1068,19 @@ footer {
 .hero .lantern-right {
   display: none !important;
 }
+
+/* ELEGANT ARABIC CALLIGRAPHY NAVBAR LOGO */
+
+.navbar .logo {
+  font-family: 'Amiri', serif !important;
+  font-size: 30px !important;
+  font-weight: 700;
+  direction: rtl;
+  color: #f3d58e !important;
+  line-height: 1.8;
+  letter-spacing: 1px;
+  text-shadow:
+    0 0 8px rgba(232, 194, 112, .45),
+    0 0 18px rgba(232, 194, 112, .2);
+  padding: 5px 12px;
+}
