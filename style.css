@@ -1528,8 +1528,18 @@ footer {
     box-sizing: border-box !important;
   }
 }
-/* LAST PAGE — EMERALD GREEN BACKGROUND */
-#closing {
-  background: radial-gradient(circle at center, #155343, #032820) !important;
+/* FINAL CLOSING PAGE — EMERALD GREEN */
+#closing,
+#closing #rsvp {
+  background: #073b30 !important;
+  background-image: radial-gradient(circle at center, #155343, #032820) !important;
+  color: #f8f1df !important;
+}
+
+/* Keep closing page text readable */
+#closing h2,
+#closing h3,
+#closing p,
+#closing label {
   color: #f8f1df !important;
 }
