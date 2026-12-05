@@ -472,3 +472,41 @@ footer {
   outline: 2px solid var(--ivory);
   outline-offset: 3px;
 }
+
+/* RSVP Section */
+
+#rsvp {
+  background: radial-gradient(circle, #155343, #032820);
+}
+
+#rsvpForm {
+  max-width: 550px;
+  margin: 30px auto;
+  padding: 28px 22px;
+  border: 1px solid var(--gold);
+  border-radius: 12px;
+  background: rgba(0,0,0,.15);
+  text-align: left;
+}
+
+#rsvpForm label {
+  display: block;
+  color: var(--gold);
+  margin: 18px 0 8px;
+}
+
+#rsvpForm input,
+#rsvpForm select {
+  width: 100%;
+  padding: 14px;
+  background: #073B30;
+  color: #fff;
+  border: 1px solid var(--gold);
+  border-radius: 6px;
+  font-size: 16px;
+}
+
+#rsvpForm .gold-button {
+  width: 100%;
+  margin-top: 25px;
+}
