@@ -565,3 +565,137 @@ footer {
   cursor: pointer;
   font-size: 16px;
 }
+
+/* Wedding Events Timeline */
+
+#events {
+  background: radial-gradient(circle, #155343, #032820);
+  padding: 90px 20px;
+  text-align: center;
+  color: #f8edcf;
+}
+
+#events h2 {
+  color: #e8cc91;
+  font-size: clamp(32px, 5vw, 48px);
+  margin: 20px 0;
+}
+
+.events-intro {
+  max-width: 550px;
+  margin: 0 auto 45px;
+  line-height: 1.8;
+  color: #e5dcc8;
+}
+
+.event-card {
+  max-width: 650px;
+  margin: 30px auto;
+  padding: 35px 25px;
+  border: 1px solid #c9a45c;
+  border-radius: 12px;
+  background: rgba(0, 0, 0, 0.18);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+  transition: transform 0.3s ease;
+}
+
+.event-card:hover {
+  transform: translateY(-5px);
+}
+
+.event-date {
+  color: #d6b36b;
+  font-size: 13px;
+  letter-spacing: 2px;
+  line-height: 1.8;
+}
+
+.event-card h3 {
+  color: #f5e6bd;
+  font-size: 32px;
+  margin: 20px 0 12px;
+}
+
+.event-time {
+  color: #d6b36b;
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.event-card p {
+  color: #e8e0d0;
+  line-height: 1.8;
+}
+
+@media (max-width: 600px) {
+  #events {
+    padding: 65px 16px;
+  }
+
+  .event-card {
+    padding: 28px 18px;
+  }
+
+  .event-card h3 {
+    font-size: 27px;
+  }
+}
+
+/* Wedding Venue Section */
+
+#venues {
+  background: #052d25;
+  padding: 85px 20px;
+  text-align: center;
+  color: #f8edcf;
+}
+
+#venues h2 {
+  color: #e8cc91;
+  font-size: clamp(32px, 5vw, 46px);
+  margin: 20px 0;
+}
+
+.venue-intro {
+  line-height: 1.8;
+  margin-bottom: 40px;
+}
+
+.venue-card {
+  max-width: 620px;
+  margin: 30px auto;
+  padding: 35px 25px;
+  border: 1px solid #c9a45c;
+  border-radius: 12px;
+  background: rgba(255,255,255,0.035);
+}
+
+.venue-card h3 {
+  color: #f5e6bd;
+  font-size: 30px;
+}
+
+.venue-card h4 {
+  color: #d6b36b;
+  font-size: 21px;
+}
+
+.venue-card p {
+  line-height: 1.9;
+}
+
+.map-button {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 14px 25px;
+  border: 1px solid #d6b36b;
+  border-radius: 6px;
+  color: #f5e6bd;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.map-button:hover {
+  background: #d6b36b;
+  color: #073b30;
+}
