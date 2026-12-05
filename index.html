@@ -15,26 +15,42 @@
 </head>
 
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Great+Vibes&display=swap" rel="stylesheet">
+
+  
 <div id="petal-container"></div>
 
 <script>
-const container = document.getElementById("petal-container");
+(() => {
+  const container = document.getElementById("petal-container");
 
-function makePetal() {
-  const petal = document.createElement("div");
-  petal.className = "flower-petal";
+  function makePetal() {
+    const petal = document.createElement("span");
 
-  petal.style.left = Math.random() * 100 + "vw";
-  petal.style.animationDuration = (5 + Math.random() * 5) + "s";
-  petal.style.opacity = Math.random() * 0.5 + 0.5;
+    petal.className = "flower-petal";
 
-  container.appendChild(petal);
+    petal.style.left = Math.random() * 100 + "vw";
 
-  setTimeout(() => petal.remove(), 11000);
-}
+    petal.style.animationDuration =
+      (7 + Math.random() * 6) + "s";
 
-setInterval(makePetal, 250);
+    petal.style.opacity =
+      (0.45 + Math.random() * 0.5);
+
+    const size = 0.65 + Math.random() * 0.8;
+
+    petal.style.width = (13 * size) + "px";
+    petal.style.height = (19 * size) + "px";
+
+    container.appendChild(petal);
+
+    setTimeout(() => petal.remove(), 14000);
+  }
+
+  makePetal();
+  setInterval(makePetal, 450);
+})();
 </script>
+
 <body>
 
 <div class="language-switcher">
