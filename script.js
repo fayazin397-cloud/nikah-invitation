@@ -190,3 +190,32 @@ function changeLanguage(language) {
   document.documentElement.lang = language;
   document.documentElement.dir = "ltr";
 }
+
+// Wedding RSVP WhatsApp confirmation
+
+document.getElementById("rsvpForm")
+  ?.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const name = document.getElementById("guestName").value;
+    const guests = document.getElementById("guestCount").value;
+    const attendance = document.getElementById("attendance").value;
+
+    const message =
+      "Assalamu Alaikum!\n\n" +
+      "Wedding RSVP - Anuwar Malik & Heena Kousar\n\n" +
+      "Guest Name: " + name + "\n" +
+      "Number of Guests: " + guests + "\n" +
+      "Attendance: " + attendance + "\n\n" +
+      "JazakAllah Khair!";
+
+    // Replace with the family's WhatsApp number
+    const phone = "91XXXXXXXXXX";
+
+    const url =
+      "https://wa.me/" + phone +
+      "?text=" + encodeURIComponent(message);
+
+    window.open(url, "_blank");
+  });
