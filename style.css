@@ -1543,3 +1543,55 @@ footer {
 #closing label {
   color: #f8f1df !important;
 }
+
+/* ELEGANT GOLD RSVP OPTIONS */
+
+.attendance-label {
+  display: block;
+  text-align: center;
+  color: #e8c77e;
+  margin: 20px 0 12px;
+}
+
+.attendance-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 15px 0 25px;
+}
+
+.attendance-option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 9px;
+  padding: 18px 7px;
+  border: 1px solid #d6b36b;
+  border-radius: 12px;
+  background: rgba(0,0,0,0.15);
+  color: #f8f1df;
+  cursor: pointer;
+}
+
+.attendance-option input {
+  accent-color: #d6b36b;
+  width: 17px;
+  height: 17px;
+}
+
+.attendance-option span {
+  font-size: 25px;
+  color: #e8c77e;
+}
+
+.attendance-option small {
+  color: #f8f1df;
+  font-size: 11px;
+}
+
+.attendance-option:has(input:checked) {
+  background: rgba(214,179,107,0.2);
+  border: 2px solid #e8c77e;
+}
