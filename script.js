@@ -2,7 +2,7 @@
 // Islamic Nikah Invitation Website
 
 const RSVP_SCRIPT_URL =
-  "https://script.google.com/macros/s/AKfycbyqIkywCq2LXHHYpqvEcWJUStVHT7Sg4T9PyLoFBT5NJrtRUZhFNG0A7wQTRSTekj_3/exec";
+  "https://script.google.com/macros/s/AKfycby-VV3tNkkWup53__YSmRlkNJc6jZIrtsNtApGyQMgG4cwGfCSPOvMwczCaQPASIC7H/exec";
 
 document.addEventListener("DOMContentLoaded", () => {
 
