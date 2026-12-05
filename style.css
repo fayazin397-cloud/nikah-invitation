@@ -1690,3 +1690,44 @@ footer {
     display: none;
   }
 }
+/* FLOATING WEDDING MUSIC BUTTON */
+
+.music-button {
+  position: fixed;
+  bottom: 22px;
+  right: 18px;
+  z-index: 100000;
+
+  padding: 12px 20px;
+
+  background: linear-gradient(
+    135deg,
+    #f6dfaa,
+    #c99b4e
+  );
+
+  color: #073b30;
+  border: 1px solid #ffe8b5;
+  border-radius: 30px;
+
+  font-family: 'Poppins', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+
+  cursor: pointer;
+
+  box-shadow: 0 4px 18px rgba(0,0,0,0.3);
+  transition: 0.3s ease;
+}
+
+.music-button:hover {
+  transform: scale(1.06);
+}
+
+@media (max-width: 600px) {
+  .music-button {
+    bottom: 15px;
+    right: 12px;
+    padding: 10px 16px;
+  }
+}
