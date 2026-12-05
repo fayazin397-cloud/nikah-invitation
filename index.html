@@ -421,14 +421,15 @@
 <!-- Closing Section -->
 <section id="closing">
   
+
 <!-- RSVP Section -->
 <section id="rsvp">
 
   <p class="section-label">YOUR PRESENCE IS OUR GIFT</p>
 
-  <h2>Will You Join Us?</h2>
+  <h2>Will You Join Our Celebration?</h2>
 
-  <p>Please confirm your attendance.</p>
+  <p>We would be honoured by your presence.</p>
 
   <form id="rsvpForm">
 
@@ -450,46 +451,41 @@
       <option value="5">5 Guests</option>
     </select>
 
-    <label for="attendance">Will you attend?</label>
-    <select id="attendance" required>
-      <option value="">Choose response</option>
-      <option value="Yes, InshaAllah">Yes, InshaAllah</option>
-      <option value="Unable to attend">Unable to attend</option>
-    </select>
+    <label class="attendance-label">
+      Will You Be Joining Us?
+    </label>
+
+    <div class="attendance-options">
+
+      <label class="attendance-option">
+        <input
+          type="radio"
+          name="attendance"
+          value="Yes, InshaAllah"
+          required
+        >
+        <span>♥</span>
+        <strong>Yes, InshaAllah</strong>
+        <small>We will be there!</small>
+      </label>
+
+      <label class="attendance-option">
+        <input
+          type="radio"
+          name="attendance"
+          value="Unable to attend"
+        >
+        <span>♡</span>
+        <strong>Regretfully, No</strong>
+        <small>With duas and love</small>
+      </label>
+
+    </div>
 
     <button type="submit" class="gold-button">
-      Confirm via WhatsApp
+      Confirm My Attendance
     </button>
 
   </form>
 
 </section>
-
-  <p class="section-label">WITH LOVE AND DUA</p>
-
-  <h2>A Beautiful New Beginning</h2>
-
-  <p>
-    May Allah bless G. Anuwar Malik and
-    B. Heena Kousar with endless happiness,
-    love, mercy and barakah.
-  </p>
-
-  <h3>JazakAllah Khair</h3>
-
-  <p>We look forward to celebrating with you.</p>
-
-  <button class="gold-button" onclick="shareInvitation()">
-    Share Invitation on WhatsApp
-  </button>
-
-  <a class="gold-button" href="invitation.pdf" download>
-    Download Wedding Invitation PDF
-  </a>
-
-</section>
-  
-</main>
-<script src="script.js"></script>
-</body>
-</html>
