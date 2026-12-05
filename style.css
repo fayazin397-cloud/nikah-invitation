@@ -1371,28 +1371,6 @@ footer {
 }
 
 /* MOBILE GOLDEN ISLAMIC BORDER */
-
-@media (max-width: 600px) {
-  #invitation .invitation-card {
-    border: 3px solid #d6ad55 !important;
-    outline: 1px solid #f5df9b;
-    outline-offset: -10px;
-    box-shadow:
-      0 0 12px rgba(214, 173, 85, 0.35),
-      inset 0 0 15px rgba(214, 173, 85, 0.12);
-    position: relative;
-  }
-
-  #invitation .invitation-card::after {
-    content: "";
-    position: absolute;
-    inset: 12px;
-    border: 1px solid #d6ad55;
-    pointer-events: none;
-  }
-}
-
-/* MOBILE GOLDEN ISLAMIC BORDER */
 @media (max-width: 600px) {
   #invitation {
     position: relative;
