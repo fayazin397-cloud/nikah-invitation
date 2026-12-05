@@ -51,6 +51,57 @@
 })();
 </script>
 
+<!-- Background Wedding Music -->
+<audio id="weddingMusic" loop preload="auto">
+  <source src="nikah-music.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Floating Music Button -->
+<button id="musicToggle" class="music-button" type="button">
+  ♫ Music ON
+</button>
+
+<script>
+const music = document.getElementById("weddingMusic");
+const musicButton = document.getElementById("musicToggle");
+const openInvitation = document.querySelector(
+  '.hero a[href="#invitation"]'
+);
+
+let isPlaying = false;
+
+music.volume = 0.55;
+
+async function startMusic() {
+  try {
+    await music.play();
+    isPlaying = true;
+    musicButton.textContent = "♫ Music ON";
+  } catch (error) {
+    isPlaying = false;
+    musicButton.textContent = "♫ Play Music";
+  }
+}
+
+function pauseMusic() {
+  music.pause();
+  isPlaying = false;
+  musicButton.textContent = "♫ Music OFF";
+}
+
+if (openInvitation) {
+  openInvitation.addEventListener("click", startMusic);
+}
+
+musicButton.addEventListener("click", () => {
+  if (isPlaying) {
+    pauseMusic();
+  } else {
+    startMusic();
+  }
+});
+</script>
+
 <body>
 
 <div class="language-switcher">
