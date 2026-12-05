@@ -1616,3 +1616,25 @@ footer {
     transform: translateY(110vh) rotate(720deg);
   }
 }
+.flower-petal {
+  position: fixed;
+  top: -30px;
+  left: 0;
+  width: 14px;
+  height: 20px;
+  background: white;
+  border-radius: 80% 0 80% 0;
+  box-shadow: 0 0 5px rgba(255,255,255,0.8);
+  pointer-events: none;
+  z-index: 999999;
+  animation: petalFall 8s linear forwards;
+}
+
+@keyframes petalFall {
+  0% {
+    transform: translateY(0) rotate(0deg);
+  }
+  100% {
+    transform: translateY(110vh) rotate(720deg);
+  }
+}
