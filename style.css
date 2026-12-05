@@ -437,16 +437,17 @@ footer {
   margin-bottom: 20px;
 }
 
-/* Language selector */
+
+/* Language Switcher */
 
 .language-switcher {
-  position: sticky;
-  top: 65px;
-  z-index: 90;
+  position: relative;
+  z-index: 95;
   display: flex;
   justify-content: center;
-  gap: 10px;
-  padding: 12px 5px;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 15px 8px;
   background: #032820;
   border-bottom: 1px solid var(--gold);
 }
@@ -455,10 +456,11 @@ footer {
   background: transparent;
   color: var(--gold);
   border: 1px solid var(--gold);
-  padding: 8px 14px;
-  border-radius: 20px;
+  padding: 9px 17px;
+  border-radius: 25px;
   cursor: pointer;
   font-family: inherit;
+  transition: .3s ease;
 }
 
 .language-switcher button:hover {
@@ -466,3 +468,7 @@ footer {
   color: #032820;
 }
 
+.language-switcher button:focus {
+  outline: 2px solid var(--ivory);
+  outline-offset: 3px;
+}
