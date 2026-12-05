@@ -1395,10 +1395,12 @@ footer {
 }
 
 
-/* SINGLE GOLDEN BORDER — FAMILIES SECTION */
+
+/* FAMILIES — EMERALD GREEN WITH SINGLE GOLD BORDER */
 @media screen and (max-width: 600px) {
+
   #families {
-    position: relative;
+    background: #063b2e !important;
     border: 1.5px solid #d6ad55 !important;
     outline: none !important;
     box-shadow: none !important;
@@ -1411,7 +1413,23 @@ footer {
     content: none !important;
     display: none !important;
   }
+
+  #families .family-card {
+    background: #084333 !important;
+    border: 1px solid #d6ad55 !important;
+    box-shadow: none !important;
+  }
+
+  #families h2,
+  #families .family-card h3 {
+    color: #e8c77e !important;
+  }
+
+  #families p {
+    color: #fff1d6 !important;
+  }
 }
+
 
 /* EMERALD & GOLD — FAMILIES SECTION */
 @media screen and (max-width: 600px) {
